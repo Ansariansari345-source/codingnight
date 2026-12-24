@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AquaGuard - Smart Water Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet Map CSS -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">💧 AquaGuard</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#report">Report Problem</a>
+            <a href="#map">Live Map</a>
+            <a href="#tanker">Water Tanker</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#report" class="nav-btn">Report Now</a>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                SMART WATER MANAGEMENT SYSTEM
+            </span>
+
+            <h1>
+                Smart Solutions for a
+                <span>Water-Secure Karachi</span>
+            </h1>
+
+            <p>
+                Report water problems, track complaints on a live map,
+                and request water tankers through one platform.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#report" class="primary-btn">
+                    Report a Problem
+                </a>
+
+                <a href="#map" class="secondary-btn">
+                    View Live Map
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features section" id="features">
+
+        <div class="section-heading">
+            <span>OUR FEATURES</span>
+            <h2>One Platform, Three Solutions</h2>
+            <p>
+                Helping Karachi residents report and manage water problems.
+            </p>
+        </div>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">🚰</div>
+                <h3>Report Water Problems</h3>
+                <p>
+                    Report water leakage and flooded streets
+                    with photos and location details.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🗺️</div>
+                <h3>Live Reports Map</h3>
+                <p>
+                    View reported problems on a map and
+                    check their current status.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🚛</div>
+                <h3>Water Tanker Request</h3>
+                <p>
+                    Request a water tanker and check
+                    your position in the queue.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- REPORT PROBLEM -->
+    <section class="report-section section" id="report">
+
+        <div class="section-heading">
+            <span>REPORT AN ISSUE</span>
+            <h2>Report a Water Problem</h2>
+            <p>
+                Help us identify water problems in your area.
+            </p>
+        </div>
+
+        <div class="form-container">
+
+            <form id="complaintForm">
+
+                <div class="form-group">
+                    <label for="userName">Your Name</label>
+                    <input
+                        type="text"
+                        id="userName"
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="userPhone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="userPhone"
+                        placeholder="Enter your phone number"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="problemType">Problem Type</label>
+
+                    <select id="problemType" required>
+                        <option value="">Select Problem</option>
+                        <option value="Water Leakage">Water Leakage</option>
+                        <option value="Flooded Street">Flooded Street</option>
+                        <option value="Water Shortage">Water Shortage</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="userArea">Your Area / Address</label>
+                    <input
+                        type="text"
+                        id="userArea"
+                        placeholder="Enter your area or address"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Problem Details</label>
+                    <textarea
+                        id="description"
+                        rows="5"
+                        placeholder="Describe the water problem..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="problemPhoto">Upload Problem Photo</label>
+                    <input
+                        type="file"
+                        id="problemPhoto"
+                        accept="image/*"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Share Your Location</label>
+
+                    <button type="button" id="locationBtn">
+                        📍 Get My Location
+                    </button>
+
+                    <p id="locationStatus">
+                        Location not selected yet.
+                    </p>
+
+                    <input type="hidden" id="latitude">
+                    <input type="hidden" id="longitude">
+                </div>
+
+                <button type="submit" class="whatsapp-btn">
+                    💬 Submit Complaint on WhatsApp
+                </button>
+
+            </form>
+        </div>
+    </section>
+
+
+    <!-- LIVE MAP -->
+    <section class="map-section section" id="map">
+
+        <div class="section-heading">
+            <span>LIVE MONITORING</span>
+            <h2>Water Problems Around You</h2>
+            <p>
+                View reported water problems and their progress.
+            </p>
+        </div>
+
+        <div class="map-container">
+
+            <div class="map-filters">
+                <button type="button" data-status="All">All Reports</button>
+                <button type="button" data-status="New">New</button>
+                <button type="button" data-status="In Progress">In Progress</button>
+                <button type="button" data-status="Fixed">Fixed</button>
+            </div>
+
+            <div id="reportsMap"></div>
+
+            <div class="status-legend">
+                <span>🔵 New</span>
+                <span>🟠 In Progress</span>
+                <span>🟢 Fixed</span>
+            </div>
+
+        </div>
+
+        <div class="reports-list" id="reportsList"></div>
+
+    </section>
+
+
+    <!-- WATER TANKER -->
+    <section class="tanker-section section" id="tanker">
+
+        <div class="section-heading">
+            <span>WATER SUPPLY</span>
+            <h2>Request a Water Tanker</h2>
+            <p>
+                Submit a tanker request and track your queue position.
+            </p>
+        </div>
+
+        <div class="form-container">
+
+            <form id="tankerForm">
+
+                <div class="form-group">
+                    <label for="tankerName">Your Name</label>
+                    <input
+                        type="text"
+                        id="tankerName"
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="tankerPhone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="tankerPhone"
+                        placeholder="Enter your phone number"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="tankerArea">Delivery Address / Area</label>
+                    <input
+                        type="text"
+                        id="tankerArea"
+                        placeholder="Enter delivery address"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="waterQuantity">Water Quantity</label>
+
+                    <select id="waterQuantity" required>
+                        <option value="">Select Quantity</option>
+                        <option value="Small">Small</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Large">Large</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Request Water Tanker
+                </button>
+
+            </form>
+        </div>
+
+        <div class="queue-card" id="queueCard">
+            <h3>Your Tanker Queue</h3>
+
+            <p id="queueMessage">
+                Submit a tanker request to see your queue position.
+            </p>
+
+            <h2 id="queuePosition">--</h2>
+
+            <span>Demo Queue Position</span>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="about-section section" id="about">
+
+        <div class="section-heading">
+            <span>ABOUT AQUAGUARD</span>
+
+            <h2>Building a Water-Secure Karachi</h2>
+
+            <p>
+                AquaGuard is a smart water management platform designed
+                to help citizens report water issues, monitor complaints,
+                and request water tankers in one place.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="logo">💧 AquaGuard</div>
+
+        <p>Smart Water Management for a Better Karachi.</p>
+
+        <p class="copyright">
+            © 2026 AquaGuard. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- LEAFLET MAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- PROJECT JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
